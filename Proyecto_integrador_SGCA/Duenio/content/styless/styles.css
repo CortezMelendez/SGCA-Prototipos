@@ -1,0 +1,366 @@
+/* =============================================
+   TOKENS DE DISEÑO
+============================================= */
+:root {
+  --color-bg:          #000000;
+  --color-surface:     #111111;
+  --color-input-bg:    #cccccc;
+  --color-input-text:  #444444;
+  --color-placeholder: #888888;
+  --color-white:       #ffffff;
+
+  /* Botón Iniciar Sesión */
+  --btn-active:        #0B2545;
+  --btn-hover:         #113C6E;
+  --btn-click:         #040D1B;
+
+  /* Botón Atrás */
+  --btn-back-bg:       #cccccc;
+  --btn-back-hover:    #E0E0E0;
+  --btn-back-click:    #ABABAB;
+
+  /* Tipografía */
+  --font-primary: 'Google Sans', 'Product Sans', 'Inter', sans-serif;
+  --font-code:    'Google Sans Code', 'Roboto Mono', monospace;
+
+  /* Espaciados */
+  --gap-sm:   8px;
+  --gap-md:   16px;
+  --gap-lg:   24px;
+  --gap-xl:   40px;
+
+  --radius-input:  6px;
+  --radius-btn:    999px;
+}
+
+/* =============================================
+   RESET Y BASE
+============================================= */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  font-family: var(--font-primary);
+  background: var(--color-bg);
+  color: var(--color-white);
+}
+
+/* =============================================
+   LAYOUT PRINCIPAL — dos columnas en desktop
+============================================= */
+.page {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+}
+
+/* =============================================
+   COLUMNA IZQUIERDA — imagen del showroom
+============================================= */
+.hero-image {
+  position: relative;
+  overflow: hidden;
+  background: #1a1a1a;
+}
+
+.hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* =============================================
+   COLUMNA DERECHA — formulario
+============================================= */
+.form-panel {
+  background: var(--color-bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px var(--gap-xl);
+  position: relative;
+  min-height: 100vh;
+}
+
+/* =============================================
+   ENCABEZADO — nombre de la empresa
+============================================= */
+.brand-title {
+  font-size: clamp(1.2rem, 2.2vw, 1.5rem);
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0.01em;
+  margin-bottom: var(--gap-xl);
+  color: var(--color-white);
+}
+
+/* =============================================
+   TÍTULO DEL FORMULARIO
+============================================= */
+.form-title {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: var(--gap-xl);
+  color: var(--color-white);
+}
+
+/* =============================================
+   FORMULARIO
+============================================= */
+.login-form {
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-lg);
+}
+
+/* --- Grupo de campo (label + input) --- */
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-sm);
+}
+
+.field-label {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-white);
+  letter-spacing: 0.01em;
+}
+
+/* --- Input con icono a la izquierda --- */
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon {
+  position: absolute;
+  left: 14px;
+  width: 20px;
+  height: 20px;
+  color: var(--color-placeholder);
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
+.input-field {
+  width: 100%;
+  background: var(--color-input-bg);
+  border: none;
+  border-radius: var(--radius-input);
+  padding: 14px 16px 14px 44px;
+  font-family: var(--font-primary);
+  font-size: 0.95rem;
+  color: var(--color-input-text);
+  outline: none;
+  transition: box-shadow 0.2s ease;
+}
+
+.input-field::placeholder {
+  color: var(--color-placeholder);
+  font-family: var(--font-code);
+  font-size: 0.9rem;
+}
+
+.input-field:focus {
+  box-shadow: 0 0 0 2px var(--btn-hover);
+}
+
+/* =============================================
+   ENLACE — Olvidaste tu contraseña
+============================================= */
+.forgot-link {
+  text-align: center;
+  color: var(--color-white);
+  font-size: 0.95rem;
+  text-decoration: none;
+  display: block;
+  transition: opacity 0.2s;
+}
+
+.forgot-link:hover {
+  opacity: 0.75;
+  text-decoration: underline;
+}
+
+/* =============================================
+   BOTÓN — Iniciar Sesión (estados de Figma)
+============================================= */
+.btn-primary {
+  width: 100%;
+  padding: 18px 24px;
+  background: var(--btn-active);
+  color: var(--color-white);
+  border: none;
+  border-radius: var(--radius-btn);
+  font-family: var(--font-primary);
+  font-size: 1.4rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.18s ease, transform 0.1s ease;
+  letter-spacing: 0.01em;
+}
+
+/* Cuando btn-primary es etiqueta <a> */
+a.btn-primary {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+}
+
+/* Estado hover */
+.btn-primary:hover {
+  background: var(--btn-hover);
+}
+
+/* Estado click/active */
+.btn-primary:active {
+  background: var(--btn-click);
+  transform: scale(0.98);
+}
+
+/* =============================================
+   DIVISOR
+============================================= */
+.divider {
+  border: none;
+  border-top: 1px solid #333333;
+  width: 100%;
+}
+
+/* =============================================
+   TEXTO — No tienes cuenta
+============================================= */
+.register-text {
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--color-white);
+}
+
+.register-text a {
+  color: var(--color-white);
+  font-weight: 700;
+  text-decoration: none;
+  font-family: var(--font-code);
+}
+
+.register-text a:hover {
+  text-decoration: underline;
+}
+
+/* =============================================
+   BOTÓN ATRÁS — dentro del footer
+============================================= */
+.btn-back {
+  position: static;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;        /* evita que herede width: 100% */
+  background: var(--btn-back-bg);
+  color: #000000;
+  border: none;
+  border-radius: var(--radius-btn);
+  padding: 10px 18px;
+  font-family: var(--font-primary);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.18s ease, transform 0.1s ease;
+  text-decoration: none;
+  
+}
+
+.btn-back svg {
+  width: 18px;
+  height: 18px;
+}
+
+.btn-back:hover {
+  background: var(--btn-back-hover);
+}
+
+.btn-back:active {
+  background: var(--btn-back-click);
+  transform: scale(0.97);
+}
+
+/* =============================================
+   FOOTER
+============================================= */
+.footer {
+  background: #000000 !important;  /* !important para que no lo pise dashboard.css */
+  height: 75px;
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  flex-shrink: 0;
+}
+
+/* =============================================
+   RESPONSIVO — Tablet (768px)
+============================================= */
+@media (max-width: 768px) {
+  .page {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-image {
+    display: none;
+  }
+
+  .form-panel {
+    padding: 48px var(--gap-lg);
+    min-height: 100vh;
+  }
+
+  .brand-title {
+    font-size: 1.1rem;
+  }
+
+  .form-title {
+    font-size: 2rem;
+  }
+}
+
+/* =============================================
+   RESPONSIVO — Mobile (480px)
+============================================= */
+@media (max-width: 480px) {
+  .form-panel {
+    padding: 36px var(--gap-md);
+    justify-content: flex-start;
+    padding-top: 60px;
+  }
+
+  .brand-title {
+    font-size: 1rem;
+    margin-bottom: var(--gap-lg);
+  }
+
+  .form-title {
+    font-size: 1.7rem;
+    margin-bottom: var(--gap-lg);
+  }
+
+  .btn-primary {
+    font-size: 1.1rem;
+    padding: 16px;
+  }
+
+  .btn-back {
+    font-size: 0.82rem;
+    padding: 8px 14px;
+  }
+}
